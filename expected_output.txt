@@ -1,0 +1,38 @@
+Standalone Paper Verification Artifact | Python 3.9.6 | SEED=2026122501
+--------------------------------------------------------------------------------------
+=== SUITE 1: Main Theorem 1 & Corollary 1 (Sampling, Group-Distinct FoldVecBlock-K, Bijections, PartTree) ===
+  [1A] Exact histogram TV checks (fractions.Fraction, kappa in 2..4): 6/6 exact & < (1/4)*2^(-2*kappa)
+  [1B] Degenerate-free (e_1,U) at p=17,a=4 (A^T A=0): 289/289 exact; joint bad_post=33/289 < 2/17
+  [1C] FoldVecBlock-K E2E: ABP (p=17,a=4,s=0, 4W=20 G_2) 15A/1R; G=3 RatBlk (h=2,s=1, 3 grps) 40A/24R (0 FA, 0 FR)
+  [1D] Full G=3 (h=2,s=1) fixture bijections (E_0, Phi_{q,m}+inv, center s=1 [2 nonzero zeta'], normal-root bridge, both choice_bits=[0, 1]): 16/16 exact; PartTree F_5 telescoping (T1,T2): 8/8 fixed (4 distinct diffs), 20/20 adaptive-X exact (17 nonzero)
+
+=== SUITE 2: Main Theorem 1 (Corrected DAG-Adjoint Cross-Checked Against FoldVecBlockScheme) ===
+  [2A] Non-chain fan-out DAG (neg literals + parallel edges, E=15, D=11): Khat == FoldVecBlockScheme.keygen_direct; E2E 14A/2R + Backsub exact
+  [2B] Chain D= 16: E=  32 vs B=   136 | muls adj/exp: KG  196/   438 ( 2.2x), Dec   48/   153 ( 3.2x), BS   32/   136 ( 4.2x) [bit-exact]
+  [2B] Chain D= 64: E= 128 vs B=  2080 | muls adj/exp: KG  772/  4806 ( 6.2x), Dec  192/  2145 (11.2x), BS  128/  2080 (16.2x) [bit-exact]
+  [2B] Chain D=256: E= 512 vs B= 32896 | muls adj/exp: KG 3076/ 68358 (22.2x), Dec  768/ 33153 (43.2x), BS  512/ 32896 (64.2x) [bit-exact]
+
+=== SUITE 3: Main Theorem 2 (Krylov, Dual Z incl. d=1, Shared-Toeplitz Aff-S, Commutators, Det. Eval & K_k^*) ===
+  [3A] Exhaustive 19,683 F_3^(3x3): stopping misses 729/2187, 1944/5832, 3888/11664 (exact 1/3); adjugate==stable-image: 0/19683 disagreements (13122 acc)
+  [3B] p=101 (Dual-Z d=1 ok; 4 fam x 32 tapes): Toep-L' 13/1536 (0/1024 FA) | Dual-Z 0/48 (0/32 FA) | Fwd Aff-S 13/1536 (0/1024 FA) | Dual Aff-S 19/1536 (0/1024 FA) | FoldVec Aff-S E2E (compiled/16, raw proj miss): Fwd 16/16 (0/15 miss), Dual 16/16 (1/15 miss)
+  [3B] p=257 (Dual-Z d=1 ok; 4 fam x 32 tapes): Toep-L' 6/1536 (0/1024 FA) | Dual-Z 0/48 (0/32 FA) | Fwd Aff-S 3/1536 (0/1024 FA) | Dual Aff-S 6/1536 (0/1024 FA)
+  [3C] Tight-frontier commutator theorem (mu=nd=24): dim(U_comm)=4 in all 16/16 R(x); d_ab=2; non-full=2 <= d_ab
+  [3D] Det. per-rank eval on Mixed_4x4 ({1: 13, 2: 21, 3: 25, 4: 25}): 16/16 exact (0/0); K_k^* explicit SP vs D=5k+1 rewrite: 640/640 exact
+
+=== SUITE 4: Main Theorem 3 (Affine GL_d, CB-Jacobi, Guarded LUT SP == LUT-Fold-K) ===
+  [4A] Affine GL_d bound: non-nilpotent trivial-spectrum F_3 dets=[1, 2, 2] & F_101 101/101 != 0; tight dims d=3..5 -> {3: 3, 4: 6, 5: 10}
+  [4B] Cauchy-Binet-Jacobi with fixed root columns [I_3; 0] (W=7): 34/34 minors exact (single-power det M)
+  [4C] Guarded LUT SP (d_guard=19, m=36) == LUT-Fold-K (H_*=1, W=3N=12, |SK|=48 G_2): 512/512 exact (0/512 disagreements; valid 48A/144R, invalid 320R)
+
+=== SUITE 5: Main Theorem 4 (FoldBiRoot-K Selective + Adaptive Q_+ & k-Lin Shift-Space Conservation) ===
+  [5A] FoldBiRoot-K(4,4) d=16 SP (|SK|=74 G_2, 8 scalar root pairings): 15A/48R/1 miss (0 FA); mixed-bit x*=(1,0,1,0,1,0) msg-swap + 2 adaptive post-keys exact
+  [5B] Direct-shift det=0 event (4x4): real=2000/2000, rand=17/2000 (empirical gap=0.9915; analytic TV >= 0.9900 > 1-2/p=0.9802)
+  [5C] Constrained k-Lin shift-space dims: [((1, 2, 1, 4), 4, 8), ((2, 3, 1, 4), 4, 12), ((3, 4, 2, 3), 6, 12), ((1, 4, 2, 3), 6, 12)]; spanning multi-basis dim=0
+
+=== SUITE 6: Small-n Meet-in-the-Middle Triangular Baseline (Honest Caveat Check) ===
+  n=4: D_table = 2^2 + 2^2 - 2 =  6 gates (h=1), verified 16/16 inputs exact
+  n=5: D_table = 2^2 + 2^3 - 2 = 10 gates (h=1), verified 32/32 inputs exact
+  n=6: D_table = 2^3 + 2^3 - 2 = 14 gates (h=1), verified 64/64 inputs exact
+  n=7: D_table = 2^3 + 2^4 - 2 = 22 gates (h=1), verified 128/128 inputs exact
+--------------------------------------------------------------------------------------
+ALL 6 SUITES COMPLETED (0 assertion failures, 0 false accepts on tested predicates) in 2.47s.
